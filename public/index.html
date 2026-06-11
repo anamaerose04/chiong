@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joe Marie Chiong | Video Editor | Graphic Designer</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/animation-lines.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="gradient-bg"></div>
+    <div class="lines-overlay" aria-hidden="true"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+  <div class="noise-overlay"></div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader"></div>
+  </div>
+  <script>
+    // Hide loading screen immediately when page starts
+    document.addEventListener('DOMContentLoaded', () => {
+      const loadingScreen = document.getElementById('loadingScreen');
+      if (loadingScreen) {
+        setTimeout(() => {
+          loadingScreen.classList.add('hidden');
+          setTimeout(() => {
+            loadingScreen.style.display = 'none';
+          }, 500);
+        }, 800);
+      }
+    });
+    
+    // Fallback: hide after 3 seconds regardless
+    setTimeout(() => {
+      const loadingScreen = document.getElementById('loadingScreen');
+      if (loadingScreen && !loadingScreen.classList.contains('hidden')) {
+        loadingScreen.classList.add('hidden');
+        setTimeout(() => {
+          loadingScreen.style.display = 'none';
+        }, 500);
+      }
+    }, 3000);
+  </script>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">JMC</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Hi, I'm <span class="highlight">Joe Marie Chiong</span></h1>
+      <p class="hero-subtitle">Video Editor | Graphic Designer</p>
+      <p class="hero-intro">
+        I craft compelling videos and design eye-catching graphics that help businesses grow. Let’s bring your vision to life!
+      </p>
+      <a href="#portfolio" class="cta-button">View Portfolio</a>
+    </div>
+    <div class="hero-visual">
+      <div class="code-icon"></div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="portfolio">
+    <div class="section-container">
+      <h2 class="section-title reveal">My Portfolio</h2>
+      <p class="section-subtitle reveal">Some of my recent projects</p>
+
+      <div class="portfolio-controls">
+        <button class="portfolio-filter active" data-filter="all">All</button>
+        <button class="portfolio-filter" data-filter="landscape">Landscape</button>
+        <button class="portfolio-filter" data-filter="portrait">Portrait</button>
+      </div>
+
+      <div class="portfolio-groups">
+        <div class="portfolio-group" id="landscapeGroup">
+          <h3 class="group-title">Landscape Videos</h3>
+          <div class="projects-grid">
+            <!-- Keep only the two landscape videos specified by the user -->
+            <div class="project-card reveal" data-orientation="landscape" data-video="https://www.youtube.com/watch?v=bld-q6PPmbU&list=PLHM6SDSK19g0uSVuwzMq0PJNNzC1CS7QI&index=2">
+              <div class="project-image">
+                <img class="project-video" alt="TWT Unleashmp4 preview" loading="lazy" src="https://img.youtube.com/vi/bld-q6PPmbU/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-right" data-orientation="landscape" data-video="https://www.youtube.com/watch?v=TZSeFyN-Pt4&list=PLHM6SDSK19g0edEhAYObeMpJIu6BJqIRI">
+              <div class="project-image">
+                <img class="project-video" alt="Version 2   60fps preview" loading="lazy" src="https://img.youtube.com/vi/TZSeFyN-Pt4/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-group" id="portraitGroup">
+          <h3 class="group-title">Portrait Videos</h3>
+          <div class="projects-grid" id="portraitGrid">
+            <!-- All other videos moved to portrait -->
+            <div class="project-card reveal-left" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=cBXMYGyeTDY&list=PLHM6SDSK19g2m0k_Xe9Caxp2XmV9G6QVV">
+              <div class="project-image">
+                <img class="project-video" alt="Facebook Ad preview" loading="lazy" src="https://img.youtube.com/vi/cBXMYGyeTDY/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=FkgUntTbk8Q&list=PLHM6SDSK19g2m0k_Xe9Caxp2XmV9G6QVV&index=2">
+              <div class="project-image">
+                <img class="project-video" alt="Product 2 preview" loading="lazy" src="https://img.youtube.com/vi/FkgUntTbk8Q/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-right" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=BDccsC3Ky9s&list=PLHM6SDSK19g2m0k_Xe9Caxp2XmV9G6QVV&index=3">
+              <div class="project-image">
+                <img class="project-video" alt="ADs preview" loading="lazy" src="https://img.youtube.com/vi/BDccsC3Ky9s/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-left" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=0XWQXB4FXX8&list=PLHM6SDSK19g1rRg0kANyQM2c2sVVKC-k8">
+              <div class="project-image">
+                <img class="project-video" alt="To be successful 1 preview" loading="lazy" src="https://img.youtube.com/vi/0XWQXB4FXX8/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=5WkV9eZsqcQ&list=PLHM6SDSK19g1rRg0kANyQM2c2sVVKC-k8&index=2">
+              <div class="project-image">
+                <img class="project-video" alt="Aerre preview" loading="lazy" src="https://img.youtube.com/vi/5WkV9eZsqcQ/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-right" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=jWajXzjc1_U&list=PLHM6SDSK19g3DuiIIC1bFe3W4zt0zCu55">
+              <div class="project-image">
+                <img class="project-video" alt="We are back   WE ARE BAAAACKKK preview" loading="lazy" src="https://img.youtube.com/vi/jWajXzjc1_U/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-left" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=JRBOqLpNGpc&list=PLHM6SDSK19g3DuiIIC1bFe3W4zt0zCu55&index=2">
+              <div class="project-image">
+                <img class="project-video" alt="Jiu Jitsu Trial Test preview" loading="lazy" src="https://img.youtube.com/vi/JRBOqLpNGpc/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-right" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=2fyy16aXeSA&list=PLHM6SDSK19g3DuiIIC1bFe3W4zt0zCu55&index=3">
+              <div class="project-image">
+                <img class="project-video" alt="Fitness Gym preview" loading="lazy" src="https://img.youtube.com/vi/2fyy16aXeSA/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-left" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=HCodkqGztJY&list=PLHM6SDSK19g2wPs0f7_Yam5VGFmUDBDm2">
+              <div class="project-image">
+                <img class="project-video" alt="HCodkqGztJY preview" loading="lazy" src="https://img.youtube.com/vi/HCodkqGztJY/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=KmZlCDAnj5Y&list=PLHM6SDSK19g2wPs0f7_Yam5VGFmUDBDm2&index=2">
+              <div class="project-image">
+                <img class="project-video" alt="KmZlCDAnj5Y preview" loading="lazy" src="https://img.youtube.com/vi/KmZlCDAnj5Y/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-right" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=WJvj-EhkTPY&list=PLHM6SDSK19g2wPs0f7_Yam5VGFmUDBDm2&index=3">
+              <div class="project-image">
+                <img class="project-video" alt="WJvj-EhkTPY preview" loading="lazy" src="https://img.youtube.com/vi/WJvj-EhkTPY/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-left" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=rQ2Y1wuhZ5M&list=PLHM6SDSK19g2wPs0f7_Yam5VGFmUDBDm2&index=4">
+              <div class="project-image">
+                <img class="project-video" alt="rQ2Y1wuhZ5M preview" loading="lazy" src="https://img.youtube.com/vi/rQ2Y1wuhZ5M/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=Xw8fpn6B6P4&list=PLHM6SDSK19g2wPs0f7_Yam5VGFmUDBDm2&index=5">
+              <div class="project-image">
+                <img class="project-video" alt="Xw8fpn6B6P4 preview" loading="lazy" src="https://img.youtube.com/vi/Xw8fpn6B6P4/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-right" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=3DVJtvebIC4&list=PLHM6SDSK19g2wPs0f7_Yam5VGFmUDBDm2&index=6">
+              <div class="project-image">
+                <img class="project-video" alt="3DVJtvebIC4 preview" loading="lazy" src="https://img.youtube.com/vi/3DVJtvebIC4/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-left" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=yhb9cM-zEIM&list=PLHM6SDSK19g2wPs0f7_Yam5VGFmUDBDm2&index=7">
+              <div class="project-image">
+                <img class="project-video" alt="yhb9cM-zEIM preview" loading="lazy" src="https://img.youtube.com/vi/yhb9cM-zEIM/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=NRCz4F2n8Ec&list=PLHM6SDSK19g2wPs0f7_Yam5VGFmUDBDm2&index=8">
+              <div class="project-image">
+                <img class="project-video" alt="NRCz4F2n8Ec preview" loading="lazy" src="https://img.youtube.com/vi/NRCz4F2n8Ec/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-right" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=WyrjiGRCYQ0&list=PLHM6SDSK19g2wPs0f7_Yam5VGFmUDBDm2&index=9">
+              <div class="project-image">
+                <img class="project-video" alt="WyrjiGRCYQ0 preview" loading="lazy" src="https://img.youtube.com/vi/WyrjiGRCYQ0/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+
+            <div class="project-card reveal-left" data-orientation="portrait" data-video="https://www.youtube.com/watch?v=VC3Oe7SVHc4&list=PLHM6SDSK19g2wPs0f7_Yam5VGFmUDBDm2&index=10">
+              <div class="project-image">
+                <img class="project-video" alt="VC3Oe7SVHc4 preview" loading="lazy" src="https://img.youtube.com/vi/VC3Oe7SVHc4/hqdefault.jpg">
+                <div class="play-overlay">▶</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Modal -->
+  <div id="videoModal" class="video-modal">
+    <div class="video-modal-overlay" id="videoModalOverlay"></div>
+    <div class="video-modal-content">
+      <button class="video-modal-close" id="videoModalClose">&times;</button>
+
+      <!-- Responsive 16:9 container (supports both iframe + <video>) -->
+      <div class="video-responsive" id="videoResponsive">
+        <video id="videoModalPlayer" controls>
+          <source id="videoModalSource" src="" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="section-container">
+      <h2 class="section-title reveal">About Me</h2>
+      <div class="about-content">
+        <div class="about-text reveal-left">
+          <h2>Joe Marie S. Chiong</h2>
+          <h5>Video Editor & Graphic Designer</h5>
+          <p>
+            I'm a passionate creative specializing in video editing and graphic design. I love turning creative ideas into stunning digital experiences.
+          </p>
+          <p>
+            Whether you need engaging videos or eye-catching graphics to grow your business — I've got you covered!
+          </p>
+        </div>
+        <div class="skills-section reveal-right">
+          <h3>My Skills</h3>
+          <div class="skills-list">
+            <span class="skill-tag">Video Editing</span>
+            <span class="skill-tag">Graphic Design</span>
+            <span class="skill-tag">Adobe Premiere</span>
+            <span class="skill-tag">Capcut</span>
+            <span class="skill-tag">Canva</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="section-container">
+      <h2 class="section-title reveal">Get In Touch</h2>
+      <p class="section-subtitle reveal">Have a project in mind? Let's talk!</p>
+
+      <div class="contact-wrapper">
+        <form id="contactForm" class="contact-form reveal-left">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-button">Send Message</button>
+        </form>
+
+        <div class="contact-info reveal-right">
+          <h3>Contact Information</h3>
+          <p><strong>Email:</strong> 	joemariechiong2018@gmail.com</p>
+          <p><strong>Phone:</strong> +63 956 534 9261</p>
+          <p><strong>Location:</strong> Cebu, Philippines</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2026 Joe Marie Chiong. All rights reserved.</p>
+      <div class="social-links">
+        <!-- <a href="#" class="social-link" aria-label="GitHub">GitHub</a>
+        <a href="#" class="social-link" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" class="social-link" aria-label="Twitter">Twitter</a> -->
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="/js/script.js"></script>
+</body>
+</html>
+
